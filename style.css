@@ -1,0 +1,246 @@
+body {
+    font-family: 'Tahoma', sans-serif; /* A common Persian-friendly font */
+    direction: rtl;
+    margin: 0;
+    background-color: #f4f4f4;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    overflow: hidden;
+    padding: 0 20px;
+}
+
+header {
+    background: #333;
+    color: #fff;
+    padding: 1rem 0;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+main {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.controls {
+    background: #fff;
+    padding: 1rem;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.controls button {
+    background: #5cb85c;
+    color: white;
+    border: 0;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px; /* Space for icons */
+    transition: background-color 0.3s ease;
+}
+
+.controls button:hover {
+    background: #4cae4c;
+}
+
+/* Placeholder for icons - will need actual icon fonts or SVGs */
+.controls button::before {
+    content: '⚙️'; /* Example generic icon, replace with specific ones */
+    font-size: 1.2em;
+}
+
+#loadImageBtn::before { content: '🖼️'; }
+#processImageBtn::before { content: '🧠'; }
+#relativeFrequencyBtn::before { content: '📊'; }
+#countBtn::before { content: '🔢'; }
+#qualityDetectionBtn::before { content: '⭐'; }
+#exportResultsBtn::before { content: '💾'; }
+#setScaleBtn::before { content: '📏'; }
+
+
+.image-area {
+    flex: 3; /* Takes more space */
+    background: #fff;
+    padding: 1rem;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px; /* Minimum height for the image area */
+}
+
+#displayedImage, #imageCanvas {
+    max-width: 100%;
+    max-height: 500px;
+    display: block; /* Initially hide canvas, show image */
+    border: 1px solid #ddd;
+}
+
+#imageCanvas {
+    display: none; /* Initially hidden, shown after processing */
+}
+
+
+.results {
+    flex: 2; /* Takes less space than image */
+    background: #fff;
+    padding: 1rem;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.results h2 {
+    text-align: center;
+    margin-top: 0;
+    color: #333;
+}
+
+.settings {
+    background: #e9ecef;
+    padding: 1rem;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.settings h2 {
+    text-align: center;
+    margin-top: 0;
+    color: #333;
+}
+
+.settings div {
+    margin-bottom: 0.75rem;
+}
+
+.settings label {
+    display: block;
+    margin-bottom: .3rem;
+}
+
+.settings input[type="range"] {
+    width: 100%;
+    cursor: pointer;
+}
+
+.settings button {
+    background: #007bff;
+    color: white;
+    border: 0;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background-color 0.3s ease;
+}
+
+.settings button:hover {
+    background: #0056b3;
+}
+
+#process3DBtn::before { content: '🧊';}
+#setLabelBtn::before { content: '🏷️';}
+#saveImageBtn::before { content: '🖼️';} /* Using image icon again, can be different */
+#restartBtn::before { content: '🔄';}
+
+
+.settings input[type="radio"] {
+    margin-left: 5px;
+}
+
+footer {
+    text-align: center;
+    padding: 1rem 0;
+    margin-top: 2rem;
+    background: #333;
+    color: #fff;
+}
+
+/* Responsive Design */
+@media (min-width: 768px) {
+    .controls {
+        width: 200px; /* Fixed width for controls sidebar on larger screens */
+        margin-bottom: 0;
+    }
+    main {
+        flex-direction: row; /* Align items in a row on larger screens */
+    }
+    .image-area {
+        flex: 1; /* Adjust flex distribution */
+    }
+    .results {
+       flex: 1;
+    }
+    .settings {
+        width: calc(100% - 220px); /* Adjust width considering controls sidebar */
+        margin-top: 0;
+        margin-right: 1rem; /* Add some space between settings and controls */
+    }
+}
+
+@media (min-width: 992px) {
+    .container {
+        width: 80%;
+    }
+    .settings {
+         /* Re-arrange for larger screens if necessary, for now, it stays next to main content */
+    }
+}
+
+/* Basic styling for the bar graph (will need JS to populate) */
+.bar-graph-container {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.bar-graph .bar {
+    height: 20px; /* Default height */
+    margin-bottom: 5px;
+    color: white;
+    text-align: left;
+    padding: 5px;
+    box-sizing: border-box;
+    border-radius: 3px;
+    font-size: 0.9em;
+}
+
+.bar.large { background-color: #dc3545; } /* Red for large */
+.bar.medium { background-color: #ffc107; } /* Yellow for medium */
+.bar.small { background-color: #28a745; } /* Green for small */
+
+#relativeFrequencyResults, #countResults, #qualityDetectionResults {
+    padding: 10px;
+    margin-top: 10px;
+    border: 1px solid #eee;
+    border-radius: 4px;
+}

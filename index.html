@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحلیلگر تصویر</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- TensorFlow.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <!-- COCO-SSD model -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@latest/dist/coco-ssd.min.js"></script>
+    <!-- SheetJS (xlsx) library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>تحلیلگر تصویر عمومی</h1>
+        </header>
+        <main>
+            <div class="controls">
+                <button id="loadImageBtn">بارگزاری تصویر</button>
+                <button id="processImageBtn">پردازش هوش مصنوعی تصویر</button>
+                <button id="relativeFrequencyBtn">فراوانی نسبی</button>
+                <button id="countBtn">تعداد</button>
+                <button id="qualityDetectionBtn">تشخیص کیفیت بر اساس اندازه</button>
+                <button id="exportResultsBtn">خروجی نتایج آماری اندازه گیری</button>
+                <button id="setScaleBtn">تنظیم مقیاس اندازه</button>
+            </div>
+            <div class="image-area">
+                <img id="displayedImage" src="#" alt="تصویر بارگزاری شده" style="display: none;">
+                <canvas id="imageCanvas"></canvas>
+            </div>
+            <div class="results">
+                <h2>نتایج تحلیل</h2>
+                <div id="relativeFrequencyResults"></div>
+                <div id="countResults"></div>
+                <div id="qualityDetectionResults"></div>
+            </div>
+        </main>
+        <aside class="settings">
+            <h2>تنظیمات</h2>
+            <div>
+                <label for="sensitivitySlider">حساسیت پردازش:</label>
+                <input type="range" id="sensitivitySlider" min="0" max="100" value="50">
+            </div>
+            <div>
+                <label for="contrastSlider">کنتراست تصویر:</label>
+                <input type="range" id="contrastSlider" min="0" max="200" value="100">
+            </div>
+            <button id="process3DBtn">پردازش 3 بعدی تصویر</button>
+            <button id="setLabelBtn">تعیین بر چسب</button>
+            <button id="saveImageBtn">ذخیره تصویر تشخیصی</button>
+            <div>
+                <input type="radio" id="hoverDisplayRadio" name="displayMode" value="hover">
+                <label for="hoverDisplayRadio">نمایش با هاور</label>
+            </div>
+            <button id="restartBtn">شروع مجدد</button>
+        </aside>
+        <footer>
+            <p>&copy; 2023 تحلیلگر تصویر</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

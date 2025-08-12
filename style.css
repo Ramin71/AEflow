@@ -1,0 +1,558 @@
+/* General Body and Layout Styling */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #f4f4f8;
+}
+
+#app {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+/* Control Panel Styling */
+#control-panel {
+    width: 380px;
+    padding: 20px;
+    background-color: #ffffff;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+    overflow-y: auto;
+    border-right: 1px solid #ddd;
+    z-index: 1000;
+}
+
+.title-container {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.title-container h1 {
+    font-size: 28px;
+    color: #333;
+    margin: 0;
+}
+
+.title-container .subtitle {
+    font-size: 14px;
+    color: #666;
+    margin: 4px 0 10px 0;
+}
+
+.title-container .title-separator {
+    border: none;
+    height: 2px;
+    background-color: orange;
+    width: 100%;
+    margin: 0 auto;
+}
+
+h2 {
+    font-size: 18px;
+    color: #555;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 8px;
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+/* Input and Form Elements Styling */
+.input-group, .button-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #444;
+}
+
+input[type="text"], select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #4a90e2;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+    margin-top: 5px;
+}
+
+button:hover {
+    background-color: #357abd;
+}
+
+button:disabled {
+    background-color: #b0c4de;
+    cursor: not-allowed;
+}
+
+.btn-danger {
+    background-color: #d9534f;
+}
+
+.btn-danger:hover {
+    background-color: #c9302c;
+}
+
+#find-route {
+    background-color: #28a745; /* Green */
+}
+
+#find-route:hover {
+    background-color: #218838; /* Darker Green */
+}
+
+.top-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.top-button-group {
+    display: flex;
+    gap: 10px;
+}
+
+#profile-btn, .btn-emergency, .lang-selector select {
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: normal; /* Ensure non-bold font */
+    margin-top: 0;
+    border-radius: 4px;
+    line-height: 1.5;
+    height: auto;
+}
+
+/* Ensure select dropdown has a border to match buttons */
+.lang-selector select {
+    border: 1px solid #ccc;
+}
+
+#profile-btn, .btn-emergency {
+    width: auto; /* Allow buttons to size to their content */
+    border: 1px solid #ccc; /* Give all buttons a standard border */
+}
+
+.lang-selector {
+    margin-bottom: 0;
+}
+
+.label-button-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#use-location-btn {
+    width: auto;
+    padding: 5px 10px;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+/* Map Container Styling */
+#map {
+    flex-grow: 1;
+    height: 100%;
+    position: relative;
+}
+
+#map:-webkit-full-screen {
+    width: 100vw;
+    height: 100vh;
+}
+#map:-moz-full-screen {
+    width: 100vw;
+    height: 100vh;
+}
+#map:fullscreen {
+    width: 100vw;
+    height: 100vh;
+}
+
+#fullscreen-btn {
+    position: absolute;
+    top: 80px;
+    left: 10px;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    font-size: 20px;
+    line-height: 30px;
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.8);
+    color: #333;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    z-index: 800;
+}
+
+/* Info and Results Display */
+#route-info, #weather-info, #poi-results-count {
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #eef4ff;
+    border-left: 4px solid #4a90e2;
+    border-radius: 4px;
+}
+
+.price-status-info {
+    font-size: 12px;
+    color: #666;
+    font-style: italic;
+    text-align: center;
+    margin-top: 15px;
+}
+
+/* Loader for POI Search */
+.loader {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #4a90e2;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+#poi-loader-container {
+    display: none;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* Modal Styling */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1001;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 10% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 700px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Profile Modal Specifics */
+.profile-section {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.profile-section:last-of-type {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.profile-section h3 {
+    font-size: 16px;
+    color: #333;
+    margin-top: 0;
+}
+
+#save-profile-btn {
+    background-color: #28a745;
+}
+#save-profile-btn:hover {
+    background-color: #218838;
+}
+
+
+/* Settings Modal Specifics */
+.setting-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+.setting-item label {
+    flex: 1;
+    margin-bottom: 0;
+}
+.setting-item input[type="range"] {
+    flex: 2;
+    margin: 0 10px;
+}
+.setting-item span {
+    flex: 0 0 50px; /* Do not grow, do not shrink, basis of 50px */
+    text-align: right;
+}
+
+/* Insights Modal Specifics */
+#insights-content h3 {
+    color: #333;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+    margin-top: 15px;
+    font-size: 16px;
+}
+
+#insights-content p, #insights-content ul {
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+#insights-content ul {
+    padding-left: 20px;
+}
+
+/* Risk Assessment Modal Specifics */
+.risk-score-container {
+    text-align: center;
+    margin-bottom: 15px;
+}
+.risk-score-container h3 {
+    font-size: 22px;
+    margin: 0;
+    font-weight: 500;
+}
+.risk-score-container span {
+    font-weight: 700;
+}
+
+#risk-assessment-content h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+.risk-low { color: #3c763d; }
+.risk-medium { color: #8a6d3b; }
+.risk-high { color: #a94442; }
+.risk-very-high { color: #a94442; font-weight: bold; }
+
+#risk-assessment-content ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+#risk-assessment-content li {
+    background-color: #f2dede;
+    border-left: 4px solid #a94442;
+    padding: 10px;
+    margin-bottom: 8px;
+    color: #a94442;
+    font-weight: 500;
+}
+
+/* Safety Recommendations Modal Specifics */
+#safety-recommendations-content ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+#safety-recommendations-content li {
+    background-color: #d9edf7;
+    border-left: 4px solid #31708f;
+    padding: 10px;
+    margin-bottom: 8px;
+    color: #31708f;
+    font-weight: 500;
+}
+
+/* --- RTL Support Styles --- */
+[dir="rtl"] {
+    text-align: right;
+}
+
+[dir="rtl"] #control-panel {
+    border-right: none;
+    border-left: 1px solid #ddd;
+    box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+}
+
+[dir="rtl"] .lang-selector {
+    text-align: left;
+}
+
+[dir="rtl"] .label-button-group {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] #route-info,
+[dir="rtl"] #weather-info,
+[dir="rtl"] #poi-results-count,
+[dir="rtl"] #risk-assessment-content li,
+[dir="rtl"] #safety-recommendations-content li {
+    border-left: none;
+    border-right: 4px solid #4a90e2;
+}
+
+[dir="rtl"] #risk-assessment-content li {
+    border-right-color: #a94442;
+}
+
+[dir="rtl"] #safety-recommendations-content li {
+    border-right-color: #31708f;
+}
+
+[dir="rtl"] .close-btn {
+    float: left;
+}
+
+[dir="rtl"] #insights-content ul,
+[dir="rtl"] #risk-assessment-content ul,
+[dir="rtl"] #safety-recommendations-content ul {
+    padding-left: 0;
+    padding-right: 20px;
+}
+
+[dir="rtl"] .loader {
+    margin-right: 0;
+    margin-left: 10px;
+}
+
+/* Emergency Button and Modal Styling */
+.btn-emergency {
+    background-color: #d9534f; /* Red */
+    color: white;
+    border: 1px solid #ac2925; /* Match other buttons but with red border */
+}
+
+.btn-emergency:hover {
+    background-color: #c9302c;
+    border-color: #761c19;
+}
+
+#emergency-content {
+    text-align: center;
+}
+
+.emergency-instruction p {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #333;
+    margin: 5px 0;
+}
+
+.emergency-number {
+    font-size: 3em;
+    font-weight: bold;
+    color: #d9534f;
+    margin-bottom: 20px;
+}
+
+.emergency-info-section {
+    text-align: left;
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    margin-bottom: 20px;
+}
+
+.emergency-info-section h3 {
+    margin-top: 0;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.emergency-info-section p {
+    font-size: 1.1em;
+    margin: 8px 0;
+}
+
+.emergency-buttons {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.emergency-buttons button, .emergency-buttons a {
+    width: 45%;
+    text-decoration: none;
+    text-align: center;
+}
+
+.btn-call-emergency {
+    background-color: #c9302c;
+    padding: 12px;
+    color: white;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.btn-call-emergency:hover {
+    background-color: #ac2925;
+}
+
+/* --- Responsive Design for Mobile/Tablet --- */
+@media (max-width: 800px) {
+    body {
+        /* Allow vertical scrolling on smaller screens */
+        overflow-y: auto;
+    }
+
+    #app {
+        /* Stack the control panel on top of the map */
+        flex-direction: column;
+        height: auto; /* Adjust height to content */
+    }
+
+    #control-panel {
+        width: 100%;
+        /* Ensure padding is included in the width calculation */
+        box-sizing: border-box;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+        /* Let height be determined by its content, but don't let it take over the screen */
+        max-height: 90vh;
+    }
+
+    #map {
+        width: 100%;
+        /* Ensure map has a substantial height on mobile */
+        height: 80vh;
+    }
+}

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Routing and Risk Assessment System</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <link rel="stylesheet" href="https://js.radar.com/v4.5.4/radar.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <div id="control-panel">
+            <div class="title-container">
+                <h1>Astral Route</h1>
+                <p class="subtitle" data-lang="appTitle">Intelligent Routing System</p>
+                <hr class="title-separator">
+            </div>
+
+            <div class="top-buttons">
+                <div class="top-button-group">
+                    <button id="profile-btn" data-lang="myProfile">My Profile</button>
+                    <button id="emergency-btn" class="btn-emergency" data-lang="emergencyBtn">EMERGENCY</button>
+                </div>
+                <div class="lang-selector">
+                     <select id="language">
+                        <!-- Options will be populated dynamically by script.js -->
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <h2 data-lang="savedRoutesTitle">Saved Routes</h2>
+                <select id="saved-routes-dropdown">
+                    <option value="" data-lang="savedRoutesDefault">Select a route to load</option>
+                </select>
+                <div class="saved-routes-buttons" style="display: flex; gap: 10px; margin-top: 10px;">
+                     <button id="load-route-btn" data-lang="loadRoute" style="width: 50%;">Load Route</button>
+                     <button id="delete-route-btn" class="btn-danger" data-lang="deleteRoute" style="width: 50%;">Delete Route</button>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <h2 data-lang="tripInfo">Trip Information</h2>
+                <div class="label-button-group">
+                    <label for="origin" data-lang="origin">Origin:</label>
+                    <button id="use-location-btn" data-lang="useMyLocation">Use My Location</button>
+                </div>
+                <input type="text" id="origin" placeholder="Enter origin or click on map">
+
+                <label for="destination" data-lang="destination">Destination:</label>
+                <input type="text" id="destination" placeholder="Enter destination or click on map">
+            </div>
+
+            <div class="button-group">
+                <button id="find-route" data-lang="findRoute">Find Route</button>
+                <button id="save-route-btn" data-lang="saveRoute" style="background-color: #f0ad4e;">Save Route</button>
+                <button id="assess-risk" data-lang="assessRisk">Assess Route Risk</button>
+                <button id="safety-recommendations" data-lang="safetyRec">Safety Recommendations</button>
+                <button id="show-weather" data-lang="showWeather">Display Route Weather</button>
+                <button id="show-elevation" data-lang="showElevation">Route Elevation Profile</button>
+                <button id="settings-btn" data-lang="settings">Settings</button>
+                <button id="show-traffic-btn" data-lang="showTraffic">Show Traffic</button>
+                <button id="route-insights-btn">ROUTE INSIGHTS</button>
+                <button id="print-directions-btn" data-lang="printDirections">Print Directions</button>
+                <button id="track-gps-btn" data-lang="trackGps">Start GPS Tracking</button>
+                <button id="export-gpx-btn" data-lang="exportGpx" style="background-color: #5bc0de;">Export as GPX</button>
+                <button id="export-xlsx-btn" data-lang="exportXlsx" style="background-color: #5cb85c;">Export to Excel (.xlsx)</button>
+            </div>
+
+            <div class="input-group">
+                <h2 data-lang="poiSearchTitle">Nearby POI Search</h2>
+                <label for="poi-category" data-lang="poiCategory">Category:</label>
+                <select id="poi-category">
+                    <option value="fuel" data-lang="poiFuel">Gas Station</option>
+                    <option value="ev_charging_station" data-lang="poiEVCharging">EV Charging Station</option>
+                    <option value="car_repair" data-lang="poiCarRepair">Car Repair</option>
+                    <option value="restaurant" data-lang="poiRestaurant">Restaurant</option>
+                    <option value="hotel" data-lang="poiHotel">Hotel</option>
+                    <option value="tourism" data-lang="poiTourism">Tourist Attraction</option>
+                    <option value="dot_office" data-lang="poiDotOffice">DOT Office</option>
+                    <option value="police" data-lang="poiPolice">Police Office</option>
+                    <option value="hospital" data-lang="poiHospital">Hospital</option>
+                    <option value="atm" data-lang="poiAtm">ATM</option>
+                    <option value="parking" data-lang="poiParking">Parking</option>
+                    <option value="pharmacy" data-lang="poiPharmacy">Pharmacy</option>
+                </select>
+                <button id="search-poi" data-lang="searchPOI">Search Nearby POI</button>
+                <button id="cancel-poi-search" class="btn-danger" style="display: none;" data-lang="endSearch">End Search</button>
+                <div id="poi-loader-container" style="display: none; text-align: center; margin-top: 10px;">
+                    <div class="loader"></div>
+                    <span data-lang="poiSearching">Processing and finding...</span>
+                </div>
+                <div id="poi-results-count"></div>
+            </div>
+
+            <div id="route-info"></div>
+            <div id="weather-info"></div>
+        </div>
+        <div id="map">
+            <button id="fullscreen-btn" title="Toggle Fullscreen">⛶</button>
+        </div>
+    </div>
+
+    <!-- My Profile Modal -->
+    <div id="profile-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 data-lang="myProfile">My Profile</h2>
+
+            <div class="profile-section">
+                <h3 data-lang="userInformation">User Information</h3>
+                <label for="profile-name" data-lang="fullName">Full Name:</label>
+                <input type="text" id="profile-name" placeholder="Enter your name">
+
+                <label for="profile-mobile" data-lang="mobileNumber">Mobile Number:</label>
+                <input type="text" id="profile-mobile" placeholder="Enter your mobile number">
+
+                <label for="profile-national-id" data-lang="nationalId">National ID:</label>
+                <input type="text" id="profile-national-id" placeholder="Enter your national ID">
+            </div>
+
+            <div class="profile-section">
+                <h3 data-lang="vehicleInfo">Vehicle Information</h3>
+                 <label for="profile-plate" data-lang="licensePlate">License Plate:</label>
+                <input type="text" id="profile-plate" placeholder="Enter license plate">
+
+                <label for="profile-vehicle-type" data-lang="vehicleType">Vehicle Type:</label>
+                <select id="profile-vehicle-type">
+                    <option value="motorcycle" data-lang="motorcycle">Motorcycle</option>
+                    <option value="car" data-lang="car">Car</option>
+                    <option value="van" data-lang="van">Van</option>
+                    <option value="truck" data-lang="truck">Truck</option>
+                    <option value="electric-car" data-lang="electricCar">Electric Car</option>
+                </select>
+
+                <label for="profile-fuel-consumption" data-lang="fuelConsumption">Fuel Consumption (L/100km):</label>
+                <select id="profile-fuel-consumption">
+                    <option value="6-8">6-8</option>
+                    <option value="8-10">8-10</option>
+                    <option value="10-12">10-12</option>
+                    <option value="12-14">12-14</option>
+                    <option value="14-16">14-16</option>
+                    <option value="16-18">16-18</option>
+                </select>
+
+                <label for="profile-fuel-type" data-lang="fuelType">Fuel Type:</label>
+                <select id="profile-fuel-type">
+                    <option value="electricity" data-lang="electricity">Electricity</option>
+                    <option value="gasoline" data-lang="gasoline">Gasoline</option>
+                    <option value="super-gasoline" data-lang="superGasoline">Super Gasoline</option>
+                    <option value="diesel" data-lang="diesel">Diesel</option>
+                    <option value="cng" data-lang="cng">CNG</option>
+                </select>
+            </div>
+
+            <button id="save-profile-btn" data-lang="save">Save</button>
+        </div>
+    </div>
+
+    <!-- Elevation Chart Modal -->
+    <div id="elevation-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 data-lang="elevationTitle">Elevation Profile</h2>
+            <canvas id="elevation-chart"></canvas>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 data-lang="settingsTitle">Settings</h2>
+            <div class="setting-item">
+                <label for="radius-slider" data-lang="searchRadius">POI Search Radius:</label>
+                <input type="range" id="radius-slider" min="1" max="20" value="7">
+                <span id="radius-value">7 km</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Route Insights Modal -->
+    <div id="insights-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>AI Route Insights</h2>
+            <div id="insights-content"></div>
+        </div>
+    </div>
+
+    <!-- Risk Assessment Modal -->
+    <div id="risk-assessment-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>AI Route Risk Assessment</h2>
+            <div id="risk-assessment-content"></div>
+        </div>
+    </div>
+
+    <!-- Safety Recommendations Modal -->
+    <div id="safety-recommendations-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>AI Safety Recommendations</h2>
+            <div id="safety-recommendations-content"></div>
+        </div>
+    </div>
+
+    <!-- Emergency Modal -->
+    <div id="emergency-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 data-lang="emergencyTitle">Emergency Contact Guide</h2>
+            <div id="emergency-content">
+                <div class="emergency-instruction">
+                    <p data-lang="emergencyInstruction">Immediately Call Your Local Emergency Number!</p>
+                    <p class="emergency-number">911 / 112 / 999</p>
+                </div>
+                <div class="emergency-info-section">
+                    <h3 data-lang="emergencyInfoH3">Your Information</h3>
+                    <p><strong><span data-lang="emergencyLocation">Your Location:</span></strong> <span id="emergency-location-coords"></span></p>
+                    <p><strong><span data-lang="emergencyName">Name:</span></strong> <span id="emergency-user-name"></span></p>
+                    <p><strong><span data-lang="emergencyMobile">Mobile:</span></strong> <span id="emergency-user-mobile"></span></p>
+                </div>
+                <div class="emergency-buttons">
+                    <button id="copy-emergency-info-btn" data-lang="emergencyCopy">Copy Info</button>
+                    <a href="tel:911" id="call-emergency-btn" class="btn-call-emergency" data-lang="emergencyCall">Call 911</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://js.radar.com/v4.5.4/radar.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آسترال سافت - بنیان ایده به پدیده</title>
+    <meta name="description" content="آسترال سافت - ارائه‌دهنده راهکارهای نرم‌افزارهای مبتنی بر هوش مصنوعی">
+    <meta name="keywords" content="نرم‌افزار, هوش مصنوعی, توسعه, امنیت, کسب و کار">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="header-container">
+                <div class="logo">
+                    <i class="fas fa-robot logo-icon"></i>
+                    <div class="logo-text">
+                        <div class="logo-main">آسترال سافت</div>
+                        <div class="logo-sub">بنیان ایده به پدیده</div>
+                    </div>
+                </div>
+                <div class="nav-container">
+                    <ul class="nav-links">
+                        <li><a href="#" class="active" data-page="home"><i class="fas fa-home"></i> صفحه اصلی</a></li>
+                        <li><a href="#" data-page="categories"><i class="fas fa-th-large"></i> دسته‌بندی‌ها</a></li>
+                        <li><a href="#" data-page="featured"><i class="fas fa-star"></i> محصولات ویژه</a></li>
+                        <li><a href="#" data-page="about"><i class="fas fa-info-circle"></i> درباره ما</a></li>
+                        <li><a href="#" data-page="contact"><i class="fas fa-envelope"></i> تماس با ما</a></li>
+                    </ul>
+                    <div class="search-bar">
+                        <input type="text" placeholder="جستجوی نرم‌افزار..." id="searchInput">
+                        <i class="fas fa-search"></i>
+                    </div>
+
+                    <!-- منوی چندزبانه -->
+                    <div class="language-selector" id="languageSelector">
+                        <i class="fas fa-globe"></i>
+                        <span id="currentLanguage">فارسی</span>
+                        <i class="fas fa-chevron-down"></i>
+                        <div class="language-dropdown" id="languageDropdown">
+                            <a href="#" class="language-option" data-lang="fa">
+                                <i class="fas fa-language"></i>
+                                فارسی
+                            </a>
+                            <a href="#" class="language-option" data-lang="en">
+                                <i class="fas fa-language"></i>
+                                English
+                            </a>
+                            <a href="#" class="language-option" data-lang="ar">
+                                <i class="fas fa-language"></i>
+                                العربية
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- سبد خرید کوچک -->
+                    <div class="mini-cart" id="miniCart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <div class="cart-count" id="cartCount">0</div>
+                        <div class="cart-summary" id="cartSummary">
+                            <h3>سبد خرید شما</h3>
+                            <div id="cartSummaryItems">
+                                <!-- آیتم‌های سبد خرید اینجا نمایش داده می‌شوند -->
+                            </div>
+                            <div class="cart-summary-total">
+                                <span>جمع کل:</span>
+                                <span id="cartSummaryTotal">۰ تومان</span>
+                            </div>
+                            <button class="view-cart-btn" id="viewCartBtn">مشاهده سبد خرید</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-container">
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title"><i class="fas fa-list"></i> دسته‌بندی‌ها</h3>
+                    <ul class="category-list" id="categoryList">
+                        <li class="active" data-category="all"><i class="fas fa-th"></i> همه نرم‌افزارها</li>
+                        <li data-category="ai"><i class="fas fa-brain"></i> هوش مصنوعی</li>
+                        <li data-category="business"><i class="fas fa-briefcase"></i> کسب و کار</li>
+                        <li data-category="graphic"><i class="fas fa-palette"></i> گرافیک و طراحی</li>
+                        <li data-category="development"><i class="fas fa-code"></i> توسعه نرم‌افزار</li>
+                        <li data-category="productivity"><i class="fas fa-tasks"></i> بهره‌وری</li>
+                        <li data-category="security"><i class="fas fa-shield-alt"></i> امنیت</li>
+                        <li data-category="education"><i class="fas fa-graduation-cap"></i> آموزش</li>
+                    </ul>
+                </div>
+
+                <div class="upload-section">
+                    <button class="upload-btn" id="selectAppBtn">
+                        <i class="fas fa-edit"></i> ویرایش نرم‌افزار موجود
+                    </button>
+
+                    <button class="upload-btn add" id="addNewAppBtn">
+                        <i class="fas fa-plus"></i> افزودن نرم‌افزار جدید
+                    </button>
+
+                    <div class="app-form" id="appForm">
+                        <div class="current-app-info" id="currentAppInfo">
+                            <!-- اطلاعات کارت انتخاب شده اینجا نمایش داده می‌شود -->
+                        </div>
+
+                        <div class="form-group">
+                            <label for="appName">نام نرم‌افزار</label>
+                            <input type="text" id="appName">
+                        </div>
+                        <div class="form-group">
+                            <label for="appDescription">توضیحات</label>
+                            <textarea id="appDescription"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="appPrice">قیمت (تومان)</label>
+                            <input type="text" id="appPrice">
+                        </div>
+                        <div class="form-group">
+                            <label for="appCategory">دسته‌بندی</label>
+                            <select id="appCategory">
+                                <option value="ai">هوش مصنوعی</option>
+                                <option value="business">کسب و کار</option>
+                                <option value="graphic">گرافیک و طراحی</option>
+                                <option value="development">توسعه نرم‌افزار</option>
+                                <option value="productivity">بهره‌وری</option>
+                                <option value="security">امنیت</option>
+                                <option value="education">آموزش</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="appFeatures">ویژگی‌ها (هر ویژگی در یک خط)</label>
+                            <textarea id="appFeatures"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="pdfFile">فایل PDF</label>
+                            <div class="file-input-container">
+                                <input type="file" id="pdfFile" accept=".pdf">
+                                <button class="browse-btn" id="pdfBrowseBtn">انتخاب فایل</button>
+                            </div>
+                            <div class="file-path" id="pdfFilePath">هیچ فایلی انتخاب نشده است</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="demoUrl">آدرس دموی نرم‌افزار</label>
+                            <div class="file-input-container">
+                                <input type="text" id="demoUrl" placeholder="https://example.com/demo">
+                                <button class="browse-btn" id="demoBrowseBtn">انتخاب فایل</button>
+                            </div>
+                            <div class="file-path" id="demoUrlPath">آدرس دمو وارد نشده است</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="imageUpload">تصویر نرم‌افزار</label>
+                            <input type="file" id="imageUpload" accept="image/*">
+                            <img id="imagePreview" class="image-preview" alt="پیش‌نمایش تصویر">
+                        </div>
+                        <button class="save-btn" id="saveApp">ذخیره تغییرات</button>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <!-- صفحه اصلی -->
+                <div class="page-section active" id="home-page">
+                    <div class="content-header">
+                        <h2 class="section-title">محصولات نرم‌افزاری</h2>
+                        <button class="add-new-btn" id="addNewCardBtn">
+                            <i class="fas fa-plus"></i> نرم‌افزار جدید
+                        </button>
+                    </div>
+
+                    <div class="controls-container">
+                        <div class="sort-controls">
+                            <button class="sort-btn active" data-sort="name">مرتب‌سازی بر اساس نام</button>
+                            <button class="sort-btn" data-sort="price">مرتب‌سازی بر اساس قیمت</button>
+                            <button class="sort-btn" data-sort="category">مرتب‌سازی بر اساس دسته</button>
+                        </div>
+                        <div class="results-count" id="resultsCount">۱۰ محصول یافت شد</div>
+                    </div>
+
+                    <div class="apps-grid" id="appsGrid">
+                        <!-- کارت‌ها اینجا نمایش داده می‌شوند -->
+                    </div>
+                </div>
+
+                <!-- صفحه دسته‌بندی‌ها -->
+                <div class="page-section" id="categories-page">
+                    <div class="content-header">
+                        <h2 class="section-title">دسته‌بندی‌های نرم‌افزاری</h2>
+                    </div>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <i class="fas fa-brain"></i>
+                            <h3>هوش مصنوعی</h3>
+                            <p>نرم‌افزارهای مبتنی بر هوش مصنوعی و یادگیری ماشین</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-briefcase"></i>
+                            <h3>کسب و کار</h3>
+                            <p>راهکارهای نرم‌افزاری برای مدیریت و توسعه کسب و کار</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-palette"></i>
+                            <h3>گرافیک و طراحی</h3>
+                            <p>ابزارهای طراحی و ویرایش حرفه‌ای</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-code"></i>
+                            <h3>توسعه نرم‌افزار</h3>
+                            <p>ابزارهای برنامه‌نویسی و توسعه نرم‌افزار</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- صفحه محصولات ویژه -->
+                <div class="page-section" id="featured-page">
+                    <div class="content-header">
+                        <h2 class="section-title">محصولات ویژه</h2>
+                    </div>
+                    <div class="apps-grid" id="featuredAppsGrid">
+                        <!-- محصولات ویژه اینجا نمایش داده می‌شوند -->
+                    </div>
+                </div>
+
+                <!-- صفحه درباره ما -->
+                <div class="page-section" id="about-page">
+                    <div class="content-header">
+                        <h2 class="section-title">درباره آسترال سافت</h2>
+                    </div>
+                    <div class="feature-card">
+                        <h3>شرکت آسترال سافت</h3>
+                        <p>آسترال سافت یک شرکت پیشرو در زمینه توسعه نرم‌افزارهای مبتنی بر هوش مصنوعی است که با هدف تبدیل ایده‌های نوآورانه به محصولات کاربردی تأسیس شده است.</p>
+                        <p>ما با تیمی متشکل از متخصصان مجرب در زمینه‌های مختلف فناوری اطلاعات، به ارائه راهکارهای نرم‌افزاری برای کسب‌وکارها و سازمان‌ها می‌پردازیم.</p>
+                    </div>
+                </div>
+
+                <!-- صفحه تماس با ما -->
+                <div class="page-section" id="contact-page">
+                    <div class="content-header">
+                        <h2 class="section-title">تماس با ما</h2>
+                    </div>
+                    <div class="feature-card">
+                        <h3>اطلاعات تماس</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> آدرس: تهران، خیابان ولیعصر، پلاک ۱۲۳۴</p>
+                        <p><i class="fas fa-phone"></i> تلفن: ۰۲۱-۱۲۳۴۵۶۷۸</p>
+                        <p><i class="fas fa-envelope"></i> ایمیل: info@astralsoft.ir</p>
+                        <p><i class="fas fa-clock"></i> ساعات کاری: شنبه تا چهارشنبه ۸:۰۰ تا ۱۷:００</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- بخش ویژگی‌ها -->
+        <section class="features-section" aria-labelledby="features-heading">
+            <div class="container">
+                <h2 id="features-heading" class="section-title">چرا آسترال سافت؟</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-brain" aria-hidden="true"></i>
+                        <h3>هوش مصنوعی پیشرفته</h3>
+                        <p>استفاده از آخرین تکنولوژی‌های هوش مصنوعی برای ارائه راهکارهای هوشمند</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                        <h3>امنیت تضمینی</h3>
+                        <p>سیستم‌های امنیتی چندلایه برای حفاظت از داده‌های شما</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-headset" aria-hidden="true"></i>
+                        <h3>پشتیبانی ۲۴/۷</h3>
+                        <p>پشتیبانی فنی دائمی برای پاسخگویی به سوالات و حل مشکلات</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-rocket" aria-hidden="true"></i>
+                        <h3>کارایی بالا</h3>
+                        <p>بهینه‌سازی شده برای ارائه بهترین عملکرد در شرایط مختلف</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>درباره آسترال سافت</h3>
+                        <p>تحقیقات سامانه های هوش مصنوعی و خدمات نوآوری در توسعه فناوری های (AI Driven) صنعتی کاربردی، پژوهش های لبۀ دانش</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-telegram"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="footer-section">
+                        <h3>لینک‌های مفید</h3>
+                        <ul class="footer-links">
+                            <li><a href="#"><i class="fas fa-angle-left"></i> صفحه اصلی</a></li>
+                            <li><a href="#"><i class="fas fa-angle-left"></i> فروشگاه</a></li>
+                            <li><a href="#"><i class="fas fa-angle-left"></i> وبلاگ</a></li>
+                            <li><a href="#"><i class="fas fa-angle-left"></i> سوالات متداول</a></li>
+                            <li><a href="#"><i class="fas fa-angle-left"></i> شرایط استفاده</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-section">
+                        <h3>خدمات مشتریان</h3>
+                        <ul class="footer-links">
+                            <li><a href="#"><i class="fas fa-angle-left"></i> پشتیبانی فنی</a></li>
+                            <li><a href="#"><i class="fas fa-angle-left"></i> راهنمای خرید</a></li>
+                            <li><a href="#"><i class="fas fa-angle-left"></i> دانلودها</a></li>
+                            <li><a href="#"><i class="fas fa-angle-left"></i> تماس با پشتیبانی</a></li>
+                            <li><a href="#"><i class="fas fa-angle-left"></i> وضعیت سفارش</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-section">
+                        <h3>تماس با ما</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> تهران، خیابان ولیعصر، پلاک ۱۲۳۴</p>
+                        <p><i class="fas fa-phone"></i> ۰۲۱-۱۲۳۴۵۶۷۸</p>
+                        <p><i class="fas fa-envelope"></i> info@astralsoft.ir</p>
+                        <p><i class="fas fa-clock"></i> شنبه تا چهارشنبه: ۸:۰۰ تا ۱۷:۰۰</p>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <div class="copyright">
+                        کلیه حقوق این وبسایت محفوظ است © ۱۴۰۳ - آسترال سافت
+                    </div>
+                    <div class="payment-methods">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-paypal"></i>
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- مودال انتخاب کارت -->
+    <div class="card-selection-modal" id="cardSelectionModal">
+        <div class="card-selection-content">
+            <div class="card-selection-header">
+                <h2>انتخاب نرم‌افزار برای ویرایش</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="card-selection-body">
+                <p>لطفاً نرم‌افزار مورد نظر خود را برای ویرایش انتخاب کنید:</p>
+                <div class="card-selection-grid" id="cardSelectionGrid">
+                    <!-- کارت‌ها اینجا نمایش داده می‌شوند -->
+                </div>
+                <div class="selection-actions">
+                    <button class="cancel-select-btn" id="cancelSelection">انصراف</button>
+                    <button class="select-btn" id="confirmSelection">انتخاب و ویرایش</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال جزئیات -->
+    <div class="modal" id="appModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalAppName">نام نرم‌افزار</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-app-image" id="modalAppImage"></div>
+                <div class="modal-app-details">
+                    <h3>توضیحات کامل</h3>
+                    <p id="modalAppDescription">توضیحات کامل نرم‌افزار</p>
+                    <h3>ویژگی‌های اصلی</h3>
+                    <ul class="modal-app-features" id="modalAppFeatures">
+                    </ul>
+                </div>
+
+                <div class="pdf-section" id="pdfSection" style="display: none;">
+                    <h3><i class="fas fa-file-pdf"></i> مستندات فنی</h3>
+                    <p>برای دریافت مستندات کامل فنی این نرم‌افزار، روی دکمه زیر کلیک کنید:</p>
+                    <button class="pdf-btn" id="modalPdfBtn">
+                        <i class="fas fa-download"></i> دریافت سند PDF
+                    </button>
+                </div>
+
+                <div class="demo-section" id="demoSection" style="display: none;">
+                    <h3><i class="fas fa-external-link-alt"></i> نسخه دمو</h3>
+                    <p>برای مشاهده نسخه دموی این نرم‌افزار، روی دکمه زیر کلیک کنید:</p>
+                    <button class="demo-btn" id="modalDemoBtn">
+                        <i class="fas fa-external-link-alt"></i> مشاهده دمو
+                    </button>
+                </div>
+
+                <div class="purchase-section">
+                    <div class="app-price" id="modalAppPrice">قیمت: ۱,۲۰۰,۰۰۰ تومان</div>
+                    <button class="purchase-btn" id="modalPurchaseBtn"><i class="fas fa-shopping-cart"></i> افزودن به سبد خرید</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال سبد خرید -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="modal-header">
+                <h2>سبد خرید شما</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- آیتم‌های سبد خرید اینجا نمایش داده می‌شوند -->
+            </div>
+            <div class="cart-total">
+                <span>جمع کل:</span>
+                <span class="total-price" id="cartTotalPrice">۰ تومان</span>
+            </div>
+            <div class="cart-actions">
+                <button class="cancel-select-btn" id="continueShopping">ادامه خرید</button>
+                <button class="zarinpal-btn" id="proceedToPayment">
+                    <i class="fas fa-credit-card"></i> پرداخت با زرین پال
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نوتیفیکیشن -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">عملیات با موفقیت انجام شد</span>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

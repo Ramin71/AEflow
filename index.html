@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سامانه تشخیص حباب</title>
+    <link rel="stylesheet" href="style.css?v=1.1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1>سامانه‌ هوشمند شناسایی نانوحباب با قابلیت رديابي،تحلیل و پردازش تصاوير NTA/DSI</h1>
+        </header>
+        <main class="app-main">
+            <aside class="controls-panel">
+                <h2>کنترل‌ها</h2>
+                <div class="control-group">
+                    <label for="file-upload" class="custom-file-upload"><i class="fa-solid fa-upload"></i> بارگزاری تصویر قابل پردازش</label>
+                    <input id="file-upload" type="file" accept="image/*">
+                </div>
+
+                <div class="control-group">
+                    <button type="button" class="collapsible">
+                        <h3><i class="fa-solid fa-sliders"></i> تنظیمات پردازش تصویر</h3>
+                    </button>
+                    <div class="collapsible-content">
+                        <label for="contrast-slider">کنتراست موثر در پردازش هوش مصنوعی: <span id="contrast-value">100</span>%</label>
+                        <input type="range" id="contrast-slider" min="0" max="200" value="100" class="slider">
+
+                        <label for="sensitivity-slider">تنظیم حساسیت پردازش تصویر: <span id="sensitivity-value">50</span></label>
+                        <input type="range" id="sensitivity-slider" min="0" max="100" value="50" class="slider">
+
+                        <label for="scale-factor-input">تعيين مقدار scale_factor:</label>
+                        <input type="number" id="scale-factor-input" value="0.1" step="0.01" class="slider">
+
+                        <label class="radio-label">
+                            <input type="checkbox" id="negative-image-checkbox"> (Negative Image)
+                        </label>
+
+                        <label class="radio-label">
+                            <input type="checkbox" id="hover-info-checkbox"> <i class="fa-solid fa-eye"></i> نمایش با هاور
+                        </label>
+
+                        <label class="radio-label">
+                            <input type="checkbox" id="adaptive-threshold-checkbox"> استفاده از آستانه‌گذاری تطبیقی
+                        </label>
+
+                        <label for="volume-input">حجمcc محتواي(Cuvette):</label>
+                        <input type="number" id="volume-input" value="4.5" step="0.1" class="slider">
+                        <select id="cuvette-select" class="slider">
+                            <option value="4.5">كووت ماکرو 4.5 cc</option>
+                            <option value="2">کووت ماکرو 2cc پلاستیکی 7MED</option>
+                            <option value="3.5">کووت 3.5ml چهارگوش کوارتز</option>
+                            <option value="1.4">کووت 1.4ml چهارگوش کوارتز</option>
+                            <option value="0.7">کووت 0.7ml چهارگوش کوارتز</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <button type="button" class="collapsible">
+                        <h3><i class="fa-solid fa-brain"></i> بارگذاری مدل هوش مصنوعی</h3>
+                    </button>
+                    <div class="collapsible-content">
+                        <h4 style="text-align: center; margin-top: 10px; font-weight: bold;">مدل تشخیص حباب (Detection)</h4>
+                        <label for="model-upload" class="custom-file-upload"><i class="fa-solid fa-upload"></i> انتخاب فایل مدل تشخیص (.json)</label>
+                        <input id="model-upload" type="file" accept=".json">
+
+                        <label for="weights-upload" class="custom-file-upload"><i class="fa-solid fa-upload"></i> انتخاب فایل وزن‌های تشخیص (.bin)</label>
+                        <input id="weights-upload" type="file" accept=".bin" multiple>
+                        <p id="model-status" style="text-align: center; margin-top: 10px;">مدل تشخیص بارگذاری نشده</p>
+
+                        <hr style="margin: 20px 0;">
+
+                        <h4 style="text-align: center; font-weight: bold;">مدل طبقه‌بندی شکل (Classification)</h4>
+                        <label for="classifier-model-upload" class="custom-file-upload"><i class="fa-solid fa-upload"></i> انتخاب فایل مدل طبقه‌بندی (.json)</label>
+                        <input id="classifier-model-upload" type="file" accept=".json">
+
+                        <label for="classifier-weights-upload" class="custom-file-upload"><i class="fa-solid fa-upload"></i> انتخاب فایل وزن‌های طبقه‌بندی (.bin)</label>
+                        <input id="classifier-weights-upload" type="file" accept=".bin" multiple>
+                        <p id="classifier-model-status" style="text-align: center; margin-top: 10px;">مدل طبقه‌بندی بارگذاری نشده</p>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <button type="button" class="collapsible">
+                        <h3><i class="fa-solid fa-edit"></i> ویرایش نتایج (Human-in-the-Loop)</h3>
+                    </button>
+                    <div class="collapsible-content">
+                        <button id="add-bubble-btn" class="btn btn-secondary" disabled><i class="fa-solid fa-plus-circle"></i> فعال کردن حالت افزودن</button>
+                        <button id="delete-bubble-btn" class="btn btn-secondary" disabled><i class="fa-solid fa-trash-alt"></i> فعال کردن حالت حذف</button>
+                        <p id="edit-status" style="text-align: center; margin-top: 10px;">هیچ حالتی فعال نیست</p>
+                    </div>
+                </div>
+
+                <button id="process-image-btn" class="btn btn-primary" disabled><i class="fa-solid fa-microchip"></i> پردازش هوش مصنوعی</button>
+                <button id="concentration-btn" class="btn" disabled><i class="fa-solid fa-calculator"></i> محاسبه غلظت (دو بعدی)</button>
+                <button id="concentration-3d-btn" class="btn" disabled><i class="fa-solid fa-cube"></i> محاسبه غلظت (سه بعدی حباب)</button>
+                <button id="bubble-count-btn" class="btn" disabled><i class="fa-solid fa-list-ol"></i> تعداد نانوحباب شناسايي شده</button>
+                <button id="relative-frequency-btn" class="btn" disabled><i class="fa-solid fa-chart-pie"></i> فراوانی نسبی نانو حباب‌ها</button>
+                <button id="quality-assesment-btn" class="btn" disabled><i class="fa-solid fa-check-double"></i> كيفيت اندازه نانو حبابها200nm²</button>
+                <button id="histogram-btn" class="btn" disabled><i class="fa-solid fa-chart-bar"></i> هيستوگرام توزيع اندازه نانو حباب ها</button>
+                <button id="porosity-btn" class="btn" disabled><i class="fa-solid fa-flask-vial"></i> میزان تخلخل</button>
+                <button id="psd-btn" class="btn" disabled><i class="fa-solid fa-chart-line"></i> توزيع تجمعي(PSD) نانو حباب‌ها</button>
+
+                <div class="control-group">
+                    <div class="dropdown">
+                        <button id="export-dropdown-btn" class="btn btn-secondary dropdown-toggle" disabled><i class="fa-solid fa-download"></i> خروجی نتایج</button>
+                        <div id="export-dropdown-content" class="dropdown-content">
+                            <a href="#" id="export-jpg-btn"><i class="fa-regular fa-file-image"></i> تصویر JPG</a>
+                            <a href="#" id="export-excel-btn"><i class="fa-regular fa-file-excel"></i> اکسل</a>
+                            <a href="#" id="export-json-btn"><i class="fa-regular fa-file-code"></i> JSON</a>
+                            <a href="#" id="export-sql-btn"><i class="fa-solid fa-database"></i> SQL</a>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="reset-btn" class="btn btn-danger"><i class="fa-solid fa-arrow-rotate-left"></i> شروع مجدد</button>
+            </aside>
+            <section class="image-panel">
+                <h2>تصویر</h2>
+                <p id="adaptive-threshold-status" class="status-msg" style="display: none;"></p>
+                <div class="image-display-area">
+                    <img id="uploaded-image" src="#" alt="تصویر بارگذاری شده" style="display: none;">
+                    <canvas id="processed-canvas"></canvas>
+                </div>
+                <div class="image-actions">
+                    <button id="save-image-btn" class="btn btn-secondary"><i class="fa-solid fa-save"></i> ذخیره تصویر پردازش شده</button>
+                </div>
+                <div class="legend">
+                    <div class="legend-item"><span class="legend-color-box large"></span> بزرگ</div>
+                    <div class="legend-item"><span class="legend-color-box medium"></span> متوسط</div>
+                    <div class="legend-item"><span class="legend-color-box small"></span> کوچک</div>
+                </div>
+            </section>
+        </main>
+        <footer class="results-panel">
+            <h2>نتایج آماری</h2>
+            <p id="processing-status-msg" class="status-msg" style="display: none;"></p>
+            <div class="results-grid">
+                <div id="total-count-section" class="result-item result-section">
+                    <span class="result-label">تعداد کل حباب‌ها:</span>
+                    <span id="total-bubble-count" class="result-value">-</span>
+                </div>
+                <div id="quality-section" class="result-item result-section">
+                    <span class="result-label">کیفیت تشخیص:</span>
+                    <span id="quality-assessment-value" class="result-value">-</span>
+                </div>
+                <div id="porosity-section" class="result-item result-section">
+                    <span class="result-label">میزان تخلخل (Porosity):</span>
+                    <span id="porosity-value" class="result-value">-</span>
+                </div>
+                <div id="concentration-section" class="result-item result-section">
+                    <span class="result-label">غلظت (دو بعدی):</span>
+                    <span id="concentration-value" class="result-value">-</span>
+                </div>
+                <div id="concentration-3d-section" class="result-item result-section">
+                    <span class="result-label">غلظت (سه بعدی حباب):</span>
+                    <span id="concentration-3d-value" class="result-value">-</span>
+                </div>
+                <div id="frequency-section" class="result-item result-item-full-width result-section">
+                    <div class="sub-section">
+                        <span class="result-label">فراوانی نسبی حباب‌ها:</span>
+                        <div id="relative-frequency-text">
+                            <p>بزرگ: <span id="large-bubble-count">-</span> (<span id="large-bubble-percentage">-</span>%)</p>
+                            <p>متوسط (مطلوب): <span id="medium-bubble-count">-</span> (<span id="medium-bubble-percentage">-</span>%)</p>
+                            <p>کوچک: <span id="small-bubble-count">-</span> (<span id="small-bubble-percentage">-</span>%)</p>
+                        </div>
+                    </div>
+                    <div class="sub-section">
+                        <span class="result-label">گراف فراوانی نسبی:</span>
+                        <div class="chart-wrapper" style="height: 200px; position: relative;">
+                            <canvas id="frequencyChartCanvas"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div id="histogram-section" class="result-item result-item-full-width result-section">
+                    <span class="result-label">هیستوگرام توزیع اندازه حباب‌ها (بر اساس مساحت)</span>
+                    <div class="chart-wrapper" style="height: 400px; position: relative;">
+                        <canvas id="sizeHistogramCanvas"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div id="psd-section" class="result-item result-item-full-width result-section">
+                <span class="result-label">تحلیل توزیع اندازه ذرات (PSD)</span>
+                <div class="chart-wrapper" style="height: 400px; position: relative;">
+                    <canvas id="psd-chart"></canvas>
+                </div>
+                <div class="psd-stats">
+                    <span>D10: <span id="d10-value">-</span></span>
+                    <span>D50: <span id="d50-value">-</span></span>
+                    <span>D90: <span id="d90-value">-</span></span>
+                </div>
+            </div>
+            <div class="export-pdf-container">
+                 <button id="export-pdf-btn" class="btn btn-secondary" style="display: none;"><i class="fa-regular fa-file-pdf"></i> خروجی نمودار (PDF)</button>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script async src="https://docs.opencv.org/4.x/opencv.js" onload="onOpenCvReady();" onerror="onOpenCvError();"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jalaali-js/dist/jalaali.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js?v=1.1"></script>
+    <script src="data-export.js?v=1.1"></script>
+    <script src="image-processing.js?v=1.1"></script>
+    <script src="ui.js?v=1.1"></script>
+
+    <div id="bubble-tooltip" style="display: none;"></div>
+</body>
+</html>
